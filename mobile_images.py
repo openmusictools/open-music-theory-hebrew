@@ -25,7 +25,7 @@ def main():
     exporter=importlib.util.module_from_spec(spec);spec.loader.exec_module(exporter)
     exporter.CSS+='''
 @page {size:100mm 178mm; margin:6mm 6mm 9mm; @bottom-center {font-size:8pt}}
-body {font-family:"DejaVu Sans",sans-serif;font-size:11pt;line-height:1.5} h1 {font-size:19pt} h2 {font-size:16pt} h3 {font-size:13pt}
+body {font-size:11pt;line-height:1.5} h1 {font-size:19pt} h2 {font-size:16pt} h3 {font-size:13pt}
 img {max-width:100%; max-height:145mm} table {font-size:8pt} table.wide {font-size:7pt}
 th,td {padding:2pt} .cover {padding-top:6mm} .path {font-size:7pt}
 '''
