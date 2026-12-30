@@ -1,0 +1,61 @@
+name: Build verified review release draft
+on:
+  push:
+    branches: [review-candidate-2026-12-30]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: omt-review-draft
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.ref == 'refs/heads/review-candidate-2026-12-30'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      REVIEW_TAG: v0.1.0-beta.10
+      SOURCE_REF: 4ff9c64fdc00d233a3d063afe990bbc2236995b8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: open-music-theory-he/open-music-theory-hebrew
+          ref: ${{ env.SOURCE_REF }}
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install reproducible export tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils libpango-1.0-0 libpangoft2-1.0-0 fonts-noto-core fonts-dejavu-core zip
+          python -m pip install -r source/scripts/requirements-export.txt pymupdf==1.26.6 Pillow==13.0.0
+      - name: Build, sanitize and audit review candidate (no audio)
+        run: |
+          cd review
+          bash run_build.sh
+      - name: Create or update draft only
+        run: |
+          if gh release view "$REVIEW_TAG" --json isDraft > release-state.json 2>/dev/null; then
+            python -c 'import json;assert json.load(open("release-state.json"))["isDraft"],"Existing published release must not be modified"'
+          else
+            gh release create "$REVIEW_TAG" --draft --prerelease --target "$GITHUB_SHA" --title "תאוריית המוזיקה הפתוחה — מהדורת ביקורת" --notes "מהדורת ביקורת בעברית, בסיוע AI. טרם הושלמה הגהה מקצועית. ספר השמע הקודם נשמר במהדורה הקודמת ואינו חלק ממהדורה זו."
+          fi
+          for f in review/release/*; do gh release upload "$REVIEW_TAG" "$f" --clobber; done
+          gh release view "$REVIEW_TAG" --json isDraft,assets > release-state.json
+          python - <<'PY'
+          import json,pathlib
+          d=json.load(open("release-state.json"));assert d["isDraft"]
+          expected={p.name:p.stat().st_size for p in pathlib.Path("review/release").iterdir() if p.is_file()}
+          actual={x["name"]:x["size"] for x in d["assets"]}
+          assert expected==actual,(set(expected)-set(actual),set(actual)-set(expected))
+          PY
+      - name: Retain local candidate manifest for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-candidate-manifest
+          path: review/release/release-manifest.json

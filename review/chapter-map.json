@@ -1,0 +1,626 @@
+[
+  {
+    "chapter": 1,
+    "repo_root": "hebrew-introduction.md"
+  },
+  {
+    "chapter": 2,
+    "repo_root": "fixed-and-movable-do.md"
+  },
+  {
+    "chapter": 3,
+    "repo_root": "about.md"
+  },
+  {
+    "chapter": 4,
+    "repo_root": "basicNotation.md"
+  },
+  {
+    "chapter": 5,
+    "repo_root": "meter.md"
+  },
+  {
+    "chapter": 6,
+    "repo_root": "protonotation.md"
+  },
+  {
+    "chapter": 7,
+    "repo_root": "rhythmicValues.md"
+  },
+  {
+    "chapter": 8,
+    "repo_root": "beams.md"
+  },
+  {
+    "chapter": 9,
+    "repo_root": "pitches.md"
+  },
+  {
+    "chapter": 10,
+    "repo_root": "scales.md"
+  },
+  {
+    "chapter": 11,
+    "repo_root": "keySignatures.md"
+  },
+  {
+    "chapter": 12,
+    "repo_root": "intervals.md"
+  },
+  {
+    "chapter": 13,
+    "repo_root": "triads.md"
+  },
+  {
+    "chapter": 14,
+    "repo_root": "motionTypes.md"
+  },
+  {
+    "chapter": 15,
+    "repo_root": "speciesIntro.md"
+  },
+  {
+    "chapter": 16,
+    "repo_root": "cantusFirmus.md"
+  },
+  {
+    "chapter": 17,
+    "repo_root": "firstSpecies.md"
+  },
+  {
+    "chapter": 18,
+    "repo_root": "secondSpecies.md"
+  },
+  {
+    "chapter": 19,
+    "repo_root": "thirdSpecies.md"
+  },
+  {
+    "chapter": 20,
+    "repo_root": "fourthSpecies.md"
+  },
+  {
+    "chapter": 21,
+    "repo_root": "thoroughbassFigures.md"
+  },
+  {
+    "chapter": 22,
+    "repo_root": "bassoContinuo-history.md"
+  },
+  {
+    "chapter": 23,
+    "repo_root": "RNfromFB.md"
+  },
+  {
+    "chapter": 24,
+    "repo_root": "bassoContinuo.md"
+  },
+  {
+    "chapter": 25,
+    "repo_root": "tendency.md"
+  },
+  {
+    "chapter": 26,
+    "repo_root": "tendencyTonesFunctionalDissonances.md"
+  },
+  {
+    "chapter": 27,
+    "repo_root": "TBDemo.md"
+  },
+  {
+    "chapter": 28,
+    "repo_root": "melodicKeyboardStyle.md"
+  },
+  {
+    "chapter": 29,
+    "repo_root": "KBVLschemata.md"
+  },
+  {
+    "chapter": 30,
+    "repo_root": "melodicKB.md"
+  },
+  {
+    "chapter": 31,
+    "repo_root": "unfiguredBass.md"
+  },
+  {
+    "chapter": 32,
+    "repo_root": "embellishingTones.md"
+  },
+  {
+    "chapter": 33,
+    "repo_root": "functions.md"
+  },
+  {
+    "chapter": 34,
+    "repo_root": "harmonicFunctions.md"
+  },
+  {
+    "chapter": 35,
+    "repo_root": "harmonicSyntax1.md"
+  },
+  {
+    "chapter": 36,
+    "repo_root": "harmonicSyntax2.md"
+  },
+  {
+    "chapter": 37,
+    "repo_root": "harmonicAnalysis.md"
+  },
+  {
+    "chapter": 38,
+    "repo_root": "cadenceTypes.md"
+  },
+  {
+    "chapter": 39,
+    "repo_root": "alteredSubdominants.md"
+  },
+  {
+    "chapter": 40,
+    "repo_root": "appliedChords.md"
+  },
+  {
+    "chapter": 41,
+    "repo_root": "modalMixture.md"
+  },
+  {
+    "chapter": 42,
+    "repo_root": "Modulation.md"
+  },
+  {
+    "chapter": 43,
+    "repo_root": "sentence.md"
+  },
+  {
+    "chapter": 44,
+    "repo_root": "period.md"
+  },
+  {
+    "chapter": 45,
+    "repo_root": "hybridThemes.md"
+  },
+  {
+    "chapter": 46,
+    "repo_root": "compoundPeriod.md"
+  },
+  {
+    "chapter": 47,
+    "repo_root": "compoundSentence.md"
+  },
+  {
+    "chapter": 48,
+    "repo_root": "smallTernary.md"
+  },
+  {
+    "chapter": 49,
+    "repo_root": "smallBinary.md"
+  },
+  {
+    "chapter": 50,
+    "repo_root": "classicalThemes.md"
+  },
+  {
+    "chapter": 51,
+    "repo_root": "themeFunctions.md"
+  },
+  {
+    "chapter": 52,
+    "repo_root": "externalExpansions.md"
+  },
+  {
+    "chapter": 53,
+    "repo_root": "internalExpansions.md"
+  },
+  {
+    "chapter": 54,
+    "repo_root": "SonataTheory-intro.md"
+  },
+  {
+    "chapter": 55,
+    "repo_root": "SonataTheory-exposition.md"
+  },
+  {
+    "chapter": 56,
+    "repo_root": "sonataStructuralPointsOfArrival.md"
+  },
+  {
+    "chapter": 57,
+    "repo_root": "sonataThematicModules.md"
+  },
+  {
+    "chapter": 58,
+    "repo_root": "sonataRecap.md"
+  },
+  {
+    "chapter": 59,
+    "repo_root": "sonataDevelopment.md"
+  },
+  {
+    "chapter": 60,
+    "repo_root": "sonataFramingModules.md"
+  },
+  {
+    "chapter": 61,
+    "repo_root": "rondo.md"
+  },
+  {
+    "chapter": 62,
+    "repo_root": "thematicFunctionInRondo.md"
+  },
+  {
+    "chapter": 63,
+    "repo_root": "fivePartRondo.md"
+  },
+  {
+    "chapter": 64,
+    "repo_root": "sonataRondo.md"
+  },
+  {
+    "chapter": 65,
+    "repo_root": "minuet.md"
+  },
+  {
+    "chapter": 66,
+    "repo_root": "schemataOpensAndCloses.md"
+  },
+  {
+    "chapter": 67,
+    "repo_root": "schemataContinuationPatterns.md"
+  },
+  {
+    "chapter": 68,
+    "repo_root": "schemataSummary.md"
+  },
+  {
+    "chapter": 69,
+    "repo_root": "schemata-improv.md"
+  },
+  {
+    "chapter": 70,
+    "repo_root": "pitch(Class).md"
+  },
+  {
+    "chapter": 71,
+    "repo_root": "interval(Class).md"
+  },
+  {
+    "chapter": 72,
+    "repo_root": "mod12.md"
+  },
+  {
+    "chapter": 73,
+    "repo_root": "scales2.md"
+  },
+  {
+    "chapter": 74,
+    "repo_root": "symmetryAndCentricity.md"
+  },
+  {
+    "chapter": 75,
+    "repo_root": "normalOrder.md"
+  },
+  {
+    "chapter": 76,
+    "repo_root": "transposition.md"
+  },
+  {
+    "chapter": 77,
+    "repo_root": "inversion.md"
+  },
+  {
+    "chapter": 78,
+    "repo_root": "setClassAndPrimeForm1.md"
+  },
+  {
+    "chapter": 79,
+    "repo_root": "setClassAndPrimeForm2.md"
+  },
+  {
+    "chapter": 80,
+    "repo_root": "complements.md"
+  },
+  {
+    "chapter": 81,
+    "repo_root": "commonTonesUnderTransposition.md"
+  },
+  {
+    "chapter": 82,
+    "repo_root": "twelveToneBasics.md"
+  },
+  {
+    "chapter": 83,
+    "repo_root": "twelveToneOperations.md"
+  },
+  {
+    "chapter": 84,
+    "repo_root": "twelveToneIntervallicStructure.md"
+  },
+  {
+    "chapter": 85,
+    "repo_root": "twelveToneMusicDerivation.md"
+  },
+  {
+    "chapter": 86,
+    "repo_root": "twelveToneMusicInvariance.md"
+  },
+  {
+    "chapter": 87,
+    "repo_root": "postTonalAnalysis.md"
+  },
+  {
+    "chapter": 88,
+    "repo_root": "atonal.md"
+  },
+  {
+    "chapter": 89,
+    "repo_root": "twelveTone.md"
+  },
+  {
+    "chapter": 90,
+    "repo_root": "atonalGlossary.md"
+  },
+  {
+    "chapter": 91,
+    "repo_root": "syncopation.md"
+  },
+  {
+    "chapter": 92,
+    "repo_root": "popRockHarmony.md"
+  },
+  {
+    "chapter": 93,
+    "repo_root": "popRockHarmony-dooWop.md"
+  },
+  {
+    "chapter": 94,
+    "repo_root": "popRockHarmony-sscp.md"
+  },
+  {
+    "chapter": 95,
+    "repo_root": "popRockHarmony-puff.md"
+  },
+  {
+    "chapter": 96,
+    "repo_root": "popRockHarmony-blues.md"
+  },
+  {
+    "chapter": 97,
+    "repo_root": "popRockHarmony-lament.md"
+  },
+  {
+    "chapter": 98,
+    "repo_root": "popRockHarmony-fifths.md"
+  },
+  {
+    "chapter": 99,
+    "repo_root": "popRockHarmony-plagal.md"
+  },
+  {
+    "chapter": 100,
+    "repo_root": "popRockForm.md"
+  },
+  {
+    "chapter": 101,
+    "repo_root": "popRockForm-terms.md"
+  },
+  {
+    "chapter": 102,
+    "repo_root": "popRockForm-containers.md"
+  },
+  {
+    "chapter": 103,
+    "repo_root": "popRockForm-functions.md"
+  },
+  {
+    "chapter": 104,
+    "repo_root": "popRockForm-notation.md"
+  },
+  {
+    "chapter": 105,
+    "repo_root": "analyzingPoetry.md"
+  },
+  {
+    "chapter": 107,
+    "repo_root": "popRockHarmony-EverettSystem3.md"
+  },
+  {
+    "chapter": 108,
+    "repo_root": "popRockHarmony-minor.md"
+  },
+  {
+    "chapter": 109,
+    "repo_root": "thematicStructureInTheClassicalStyle.md"
+  },
+  {
+    "chapter": 110,
+    "repo_root": "melodicDictationDemo.md"
+  },
+  {
+    "chapter": 111,
+    "repo_root": "melodicSequentials.md"
+  },
+  {
+    "chapter": 112,
+    "repo_root": "popRockHarmony-EverettSystem4.md"
+  },
+  {
+    "chapter": 113,
+    "repo_root": "sightSinging.md"
+  },
+  {
+    "chapter": 114,
+    "repo_root": "addCC.md"
+  },
+  {
+    "chapter": 115,
+    "repo_root": "SonataTheory-modules.md"
+  },
+  {
+    "chapter": 116,
+    "repo_root": "whiteKeyMethod.md"
+  },
+  {
+    "chapter": 117,
+    "repo_root": "GDrive.md"
+  },
+  {
+    "chapter": 118,
+    "repo_root": "popRockHarmony-pachelbel.md"
+  },
+  {
+    "chapter": 119,
+    "repo_root": "chromaticSolfege.md"
+  },
+  {
+    "chapter": 120,
+    "repo_root": "popRockHarmony-EverettSystem5.md"
+  },
+  {
+    "chapter": 121,
+    "repo_root": "popRockHarmony-EverettSystem2.md"
+  },
+  {
+    "chapter": 122,
+    "repo_root": "createGraphic.md"
+  },
+  {
+    "chapter": 123,
+    "repo_root": "VAT.md"
+  },
+  {
+    "chapter": 124,
+    "repo_root": "MinuetForm.md"
+  },
+  {
+    "chapter": 125,
+    "repo_root": "linkToTwitter.md"
+  },
+  {
+    "chapter": 126,
+    "repo_root": "typesettingKBStyle.md"
+  },
+  {
+    "chapter": 127,
+    "repo_root": "omt-v2-007-other-aspects-of-notation.md"
+  },
+  {
+    "chapter": 128,
+    "repo_root": "omt-v2-008-texture.md"
+  },
+  {
+    "chapter": 129,
+    "repo_root": "omt-v2-029-fifth-species-counterpoint.md"
+  },
+  {
+    "chapter": 130,
+    "repo_root": "omt-v2-030-gradus-ad-parnassum-exercises.md"
+  },
+  {
+    "chapter": 131,
+    "repo_root": "omt-v2-031-16th-century-contrapuntal-style.md"
+  },
+  {
+    "chapter": 132,
+    "repo_root": "omt-v2-032-high-baroque-fugal-exposition.md"
+  },
+  {
+    "chapter": 133,
+    "repo_root": "omt-v2-033-ground-bass.md"
+  },
+  {
+    "chapter": 134,
+    "repo_root": "omt-v2-068-common-tone-chords.md"
+  },
+  {
+    "chapter": 135,
+    "repo_root": "omt-v2-069-harmonic-elision.md"
+  },
+  {
+    "chapter": 136,
+    "repo_root": "omt-v2-073-chromatic-sequences.md"
+  },
+  {
+    "chapter": 137,
+    "repo_root": "omt-v2-074-the-omnibus-progression.md"
+  },
+  {
+    "chapter": 138,
+    "repo_root": "omt-v2-076-neo-riemannian-triadic-progressions.md"
+  },
+  {
+    "chapter": 139,
+    "repo_root": "omt-v2-077-mediants.md"
+  },
+  {
+    "chapter": 140,
+    "repo_root": "omt-v2-078-swing-rhythms.md"
+  },
+  {
+    "chapter": 141,
+    "repo_root": "omt-v2-080-jazz-voicings.md"
+  },
+  {
+    "chapter": 142,
+    "repo_root": "omt-v2-081-ii-v-i.md"
+  },
+  {
+    "chapter": 143,
+    "repo_root": "omt-v2-082-jazz-embellishing-chords.md"
+  },
+  {
+    "chapter": 144,
+    "repo_root": "omt-v2-083-substitutions.md"
+  },
+  {
+    "chapter": 145,
+    "repo_root": "omt-v2-084-chord-scale-theory.md"
+  },
+  {
+    "chapter": 146,
+    "repo_root": "omt-v2-088-drumbeats.md"
+  },
+  {
+    "chapter": 147,
+    "repo_root": "omt-v2-093-texture-in-pop-music.md"
+  },
+  {
+    "chapter": 148,
+    "repo_root": "omt-v2-101-fragile-absent-and-emergent-tonics.md"
+  },
+  {
+    "chapter": 149,
+    "repo_root": "omt-v2-102-twentieth-century-rhythmic-techniques.md"
+  },
+  {
+    "chapter": 150,
+    "repo_root": "omt-v2-115-twelve-tone-analysis-examples-webern-op-21-and-24.md"
+  },
+  {
+    "chapter": 151,
+    "repo_root": "omt-v2-116-composing-with-twelve-tones.md"
+  },
+  {
+    "chapter": 152,
+    "repo_root": "omt-v2-117-history-and-context-of-serialism.md"
+  },
+  {
+    "chapter": 153,
+    "repo_root": "omt-v2-118-core-principles-of-orchestration.md"
+  },
+  {
+    "chapter": 154,
+    "repo_root": "omt-v2-119-subtle-color-changes.md"
+  },
+  {
+    "chapter": 155,
+    "repo_root": "omt-v2-120-transcription-from-piano.md"
+  },
+  {
+    "chapter": 156,
+    "repo_root": "omt-v2-125-hypermeter.md"
+  },
+  {
+    "chapter": 157,
+    "repo_root": "omt-v2-126-metrical-dissonance.md"
+  }
+]
