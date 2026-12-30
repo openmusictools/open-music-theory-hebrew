@@ -1,162 +1,69 @@
-name: Publish Hebrew book website and releases
-
+name: Publish Hebrew book website
 on:
   workflow_dispatch:
-    inputs:
-      release_tag:
-        description: 'Release tag (leave empty to rebuild the website only)'
-        default: ''
-        required: false
-        type: string
-      source_ref:
-        description: 'Translation source branch or commit'
-        default: 'master'
-        required: true
-        type: string
-      prerelease:
-        description: 'Mark the release as beta'
-        default: true
-        type: boolean
   push:
     branches: [main]
   release:
     types: [published]
   schedule:
     - cron: '43 3 * * *'
-
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: book-publishing
   cancel-in-progress: false
-
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'release'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 30
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     env:
-      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || '' }}
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      REVIEW_TAG: v0.1.0-beta.10
     steps:
-      - uses: actions/checkout@v4
-      - name: Checkout translation source
-        uses: actions/checkout@v4
-        with:
-          repository: open-music-theory-he/open-music-theory-hebrew
-          ref: ${{ inputs.source_ref || 'master' }}
-          path: source
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install publishing tools
+      - name: Restore exact verified public review edition
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg poppler-utils libpango-1.0-0 libpangoft2-1.0-0 fonts-noto-core fonts-dejavu-core
-          python -m pip install -r source/scripts/requirements-export.txt -r source/scripts/requirements-audiobook.txt
-      - name: Reject an existing or invalid release tag
-        if: env.RELEASE_TAG != ''
-        run: |
+          set -euo pipefail
+          mkdir -p release-download _site/mobile
+          gh release download "$REVIEW_TAG" --dir release-download --pattern release-manifest.json --pattern review-site.zip --pattern book-mobile-site.zip
           python - <<'PY'
-          import os,re,subprocess
-          tag=os.environ['RELEASE_TAG']
-          if not re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.]+)?',tag): raise SystemExit('Invalid version tag')
-          import json
-          releases=json.loads(subprocess.check_output(['gh','api','repos/'+os.environ['GH_REPO']+'/releases?per_page=100']))
-          existing=next((r for r in releases if r['tag_name']==tag),None)
-          if existing and not existing['draft']: raise SystemExit('Published release exists; use a new version or leave the tag empty to publish only the website')
+          import json,hashlib,pathlib,zipfile,stat
+          p=pathlib.Path("release-download")
+          def digest(q):
+              h=hashlib.sha256()
+              with q.open("rb") as f:
+                  for b in iter(lambda:f.read(1024*1024),b""):h.update(b)
+              return h.hexdigest()
+          manifest=p/"release-manifest.json"
+          assert digest(manifest)=="e624e461997eb74d2e45c40589b23c54b283cd10b737d58799e6024eda289ff0"
+          m=json.loads(manifest.read_text())
+          assert m["tag"]=="v0.1.0-beta.10" and m["edition"]=="public-review" and m["pdf_pages"]==940 and m["mobile_pages"]==1707 and m["chapters"]==156
+          assert not any(a["name"].startswith("audiobook") for a in m["assets"])
+          expected={a["name"]:a for a in m["assets"]}
+          for name,dest in [("review-site.zip","_site"),("book-mobile-site.zip","_site/mobile")]:
+              q=p/name;a=expected[name]
+              assert q.stat().st_size==a["bytes"] and digest(q)==a["sha256"]
+              with zipfile.ZipFile(q) as z:
+                  for i in z.infolist():
+                      n=pathlib.PurePosixPath(i.filename)
+                      assert not n.is_absolute() and ".." not in n.parts and "\\" not in i.filename and not stat.S_ISLNK(i.external_attr>>16)
+                  assert z.testzip() is None
+                  z.extractall(dest)
+          assert pathlib.Path("_site/index.html").is_file() and pathlib.Path("_site/mobile/index.html").is_file()
+          print("Verified published review release site and mobile reader. Prior audiobook not included.")
           PY
-      - name: Export PDF and companion material
-        if: env.RELEASE_TAG != ''
-        run: python source/scripts/export_book.py
-      - name: Export phone-sized PDF and PNG chapter downloads
-        if: env.RELEASE_TAG != ''
-        run: python mobile_images.py --source source --work dist/mobile-work --site dist/mobile-site --assets release-assets
-      - name: Snapshot saved audio without changing its branch
-        if: env.RELEASE_TAG != ''
-        run: |
-          git -C source fetch origin audiobook-v2-data
-          git -C source worktree add --detach dist/audiobook-state FETCH_HEAD
-      - name: Export verified v2 narration without synthesis
-        if: env.RELEASE_TAG != ''
-        run: python export_saved_audio_v2.py --source source --state source/dist/audiobook-state --output source/dist/audiobook
-      - name: Build and validate six download packages
-        if: env.RELEASE_TAG != ''
-        run: python publish.py packages --source source --tag "$RELEASE_TAG"
-      - name: Publish the release with all downloads
-        if: env.RELEASE_TAG != ''
-        env:
-          IS_BETA: ${{ inputs.prerelease }}
-        run: |
-          python - <<'PY'
-          import os,subprocess,json,hashlib
-          from pathlib import Path
-          from publish import ASSETS,LABELS
-          tag=os.environ['RELEASE_TAG']
-          releases=json.loads(subprocess.check_output(['gh','api','repos/'+os.environ['GH_REPO']+'/releases?per_page=100']))
-          existing=next((r for r in releases if r['tag_name']==tag),None)
-          if existing and not existing['draft']:raise SystemExit('Refusing to change a published release')
-          args=['gh','release','create',tag,'--draft','--target',os.environ['GITHUB_SHA'],'--title','תאוריית המוזיקה הפתוחה — '+tag,'--notes-file','release-assets/release-notes.md']
-          if os.environ['IS_BETA']=='true':args.append('--prerelease')
-          if not existing:subprocess.run(args,check=True)
-          labels={ASSETS[key]:label for key,label,_ in LABELS}
-          assets=[p for p in sorted(Path('release-assets').iterdir()) if p.suffix in {'.zip','.pdf','.json'}]
-          # Sequential uploads avoid gh create's concurrent upload cleanup race.
-          # Keep incomplete drafts so a retry can safely finish them.
-          for p in assets:
-              details=json.loads(subprocess.check_output(['gh','release','view',tag,'--json','assets']))
-              old=next((a for a in details['assets'] if a['name']==p.name),None)
-              if old:
-                  if old['size']!=p.stat().st_size:raise SystemExit('Existing draft asset differs; use a new tag')
-                  continue
-              subprocess.run(['gh','release','upload',tag,str(p)+'#'+labels.get(p.name,'מפתח קבצים וחתימות SHA256')],check=True)
-          details=json.loads(subprocess.check_output(['gh','release','view',tag,'--json','assets']))
-          if not all(name in {a['name'] for a in details['assets']} for name in ASSETS.values()):raise SystemExit('Incomplete download set')
-          subprocess.run(['gh','release','edit',tag,'--draft=false'],check=True)
-          PY
-      - name: Read the most recent complete release, including beta
-        run: |
-          gh api "repos/$GH_REPO/releases?per_page=30" > releases.json
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          from publish import ASSETS
-          releases=json.loads(Path('releases.json').read_text())
-          latest=next((r for r in releases if not r['draft'] and all(n in {a['name'] for a in r['assets']} for n in ASSETS.values())),{})
-          Path('release.json').write_text(json.dumps(latest,ensure_ascii=False))
-          PY
-      - name: Restore the exact published mobile reader
-        if: env.RELEASE_TAG == ''
-        run: python restore_mobile.py --release release.json
-      - name: Build and validate the Hebrew reading website
-        run: python publish.py site --source source --release release.json
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Upload the reading website
+      - name: Upload verified review website
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Summarize publication
-        run: |
-          python - <<'PY'
-          import json,os
-          from pathlib import Path
-          report=json.loads(Path('_site/build-report.json').read_text())
-          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
-              f.write(f'Hebrew reader published: {report["chapters"]} content chapters, {report["pages"]} reading/documentation pages. All local links checked.\n\n')
-              if Path('release-assets/release-manifest.json').exists():
-                  m=json.loads(Path('release-assets/release-manifest.json').read_text())
-                  f.write(f'Release: {m["tag"]}; six downloads; {m["complete_audio_chapters"]}/{m["eligible_audio_chapters"]} completed audio chapters; synthesis requests: 0.\n')
-          PY
-
