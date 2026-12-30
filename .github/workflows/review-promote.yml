@@ -1,0 +1,36 @@
+name: Promote verified Hebrew review draft
+on:
+  push:
+    branches: [review-promote-2026-12-30]
+permissions:
+  contents: write
+jobs:
+  promote:
+    if: github.ref == 'refs/heads/review-promote-2026-12-30' && github.repository == 'openmusictools/open-music-theory-hebrew'
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify exact reviewed assets and archive
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/releases/503743949" > draft.json
+          gh api "repos/$GH_REPO/releases/435278100" > archive.json
+          python - <<'PY'
+          import json
+          d=json.load(open('draft.json'))
+          old=json.load(open('archive.json'))
+          expected=json.loads('{"all-outputs.zip":[668235009,"9d649ad4b30f296f93234332cc09147369f403dfe66d1fac0582442be0b1a730"],"book-and-annexes.zip":[125293835,"a7c33361f4b2eee67fcd0badc075f6e60e14323985b90e5ecdfd4d0391821413"],"book-mobile-png.zip":[250077150,"870563cdbc9e55e4def659c083ee4e7a6856da052a5dedbe5532c927dd9f5a29"],"book-mobile-site.zip":[226453621,"24fca805b05fd3c3374659fd93e26e55391782db677fa4933c3ee5845c5f321c"],"book-mobile.pdf":[36531793,"e75b9c7534b1c8fcd67a790e503cc7ec7b78c1850f5a3965e560ebbca0b952a4"],"everything-with-sources.zip":[760753690,"3431baceae114135b389c00ccba14d8d837b22184ea6f9b29e1a7f17e77a1ceb"],"open-music-theory-hebrew.pdf":[35498756,"3be4f9b8862ff6ac779a80778c9f67bcbd2faab328c1171d6a46c9e2400c27d4"],"release-manifest.json":[1884,"e624e461997eb74d2e45c40589b23c54b283cd10b737d58799e6024eda289ff0"],"review-site.zip":[29877750,"bf25800dea95d6e690fb9189c617bfb32d46cc16685351803f018eb3529ce5dc"]}')
+          assert d['id']==503743949 and d['tag_name']=='v0.1.0-beta.10' and d['draft'] and d['prerelease']
+          assert d['target_commitish']=='6d2dd358b0f01015e33cb6bc0fa8bdf4248a340c'
+          assert {a['name']:[a['size'],a['digest'].removeprefix('sha256:')] for a in d['assets']}==expected
+          assert all(a['state']=='uploaded' for a in d['assets'])
+          assert old['tag_name']=='v0.1.0-beta.9' and not old['draft'] and any(a['name']=='audiobook.zip' for a in old['assets'])
+          print('All nine exact audited release assets verified; prior audiobook archive retained.')
+          PY
+      - name: Publish only the verified review prerelease
+        run: |
+          set -euo pipefail
+          gh release edit v0.1.0-beta.10 --draft=false --prerelease
+          gh api "repos/$GH_REPO/releases/503743949" --jq '{tag_name,draft,prerelease,published_at}'
